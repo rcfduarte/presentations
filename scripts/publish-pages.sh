@@ -45,6 +45,7 @@ fi
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 site="$tmp/site"; mkdir -p "$site"
 git init -q "$tmp/repo"
+git -C "$tmp/repo" config core.autocrlf false   # publish bytes exactly as built
 if git -C "$tmp/repo" fetch -q --depth 1 "$REMOTE" "$BRANCH" 2>/dev/null; then
   git -C "$tmp/repo" archive FETCH_HEAD | tar -x -C "$site"
   echo "fetched current $BRANCH tree"
