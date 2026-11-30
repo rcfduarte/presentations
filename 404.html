@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Presentations · Renato Duarte</title>
+<script>
+(function () {
+  var prefix = "/presentations", slugs = ["2026-11-champalimaud-tutorial", "2026-11-champalimaud-lecture", "2026-09-compbio-neuro-project", "2026-07-cns-compartmentalized-learning"];
+  var rest = location.pathname.slice(prefix.length).replace(/^\/+/, "");
+  var m = rest.match(/^([a-z0-9-]+)\/(.+?)\/?$/);
+  if (m && slugs.indexOf(m[1]) >= 0 && m[2] !== "index.html") {
+    location.replace(prefix + "/" + m[1] + "/" + location.search + "#/" + m[2]);
+  }
+})();
+</script>
+<style>body { font-family: system-ui, sans-serif; max-width: 640px; margin: 80px auto; padding: 0 24px; color: #1A1A1A; } a { color: #2A5FAC; }</style>
+</head><body>
+<h1>Page not found</h1>
+<p>See the <a href="/presentations/">list of presentations</a>.</p>
+</body></html>

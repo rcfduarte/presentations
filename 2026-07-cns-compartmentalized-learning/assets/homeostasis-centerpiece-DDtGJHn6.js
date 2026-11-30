@@ -1,0 +1,1 @@
+var e=`/presentations/2026-07-cns-compartmentalized-learning/assets/basal-apical-Du-XKDcS.svg`,t=`/presentations/2026-07-cns-compartmentalized-learning/assets/homeostasis-centerpiece-DzT5oLxg.svg`;export{e as n,t};

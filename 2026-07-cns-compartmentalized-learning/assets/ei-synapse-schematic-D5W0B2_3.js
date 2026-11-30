@@ -1,0 +1,1 @@
+var e=`/presentations/2026-07-cns-compartmentalized-learning/assets/ei-synapse-schematic-CCqOtZS6.svg`;export{e as t};

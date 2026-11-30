@@ -1,0 +1,1 @@
+var e=`/presentations/2026-11-champalimaud-tutorial/assets/nbB_behaviour-mP-vVVDE.png`;export{e as t};

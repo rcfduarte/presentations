@@ -1,0 +1,1 @@
+var e=`/presentations/2026-11-champalimaud-lecture/assets/ei-synapse-schematic-CCqOtZS6.svg`;export{e as t};
