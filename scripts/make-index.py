@@ -1,9 +1,14 @@
-"""Write index.html for the GitHub Pages site: one entry per deck directory that has an index.html.
+"""Write index.html and 404.html for the GitHub Pages site.
+
+index.html lists every deck directory that has an index.html. 404.html is served by GitHub Pages for
+any missing path; it sends history-style links (/<prefix>/<slug>/<route>) to the hash route the decks
+use (/<prefix>/<slug>/#/<route>), so old bookmarks and embeds keep working.
 
 Usage: python3 make-index.py <site-dir> <base-prefix>
 """
 
 import html
+import json
 import re
 import sys
 from pathlib import Path
@@ -49,3 +54,27 @@ page = f"""<!DOCTYPE html>
 """
 (site / "index.html").write_text(page, encoding="utf-8")
 print(f"index.html: {len(decks)} deck(s)")
+
+slugs = json.dumps([slug for slug, _ in decks])
+redirect = f"""<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Presentations · Renato Duarte</title>
+<script>
+(function () {{
+  var prefix = {json.dumps(prefix)}, slugs = {slugs};
+  var rest = location.pathname.slice(prefix.length).replace(/^\\/+/, "");
+  var m = rest.match(/^([a-z0-9-]+)\\/(.+?)\\/?$/);
+  if (m && slugs.indexOf(m[1]) >= 0 && m[2] !== "index.html") {{
+    location.replace(prefix + "/" + m[1] + "/" + location.search + "#/" + m[2]);
+  }}
+}})();
+</script>
+<style>body {{ font-family: system-ui, sans-serif; max-width: 640px; margin: 80px auto; padding: 0 24px; color: #1A1A1A; }} a {{ color: #2A5FAC; }}</style>
+</head><body>
+<h1>Page not found</h1>
+<p>See the <a href="{prefix}/">list of presentations</a>.</p>
+</body></html>
+"""
+(site / "404.html").write_text(redirect, encoding="utf-8")
+print("404.html: redirects history-style links for", len(decks), "deck(s)")
