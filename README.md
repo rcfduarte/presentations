@@ -15,9 +15,17 @@ pnpm export    # PDF export
 pnpm validate  # check figure manifest
 ```
 
-## Deploy
+## Deploy (GitHub Pages)
 
-Push to `main` → GitHub Action builds + deploys to `gh-pages` → live at `https://rcfduarte.github.io/presentations/<slug>/`.
+Decks are built locally and only the built output is published, to the `gh-pages` branch, as one orphan commit that replaces the previous one (the branch never accumulates history). Deck source does not need to be in this repo to be published. Live at `https://rcfduarte.github.io/presentations/<slug>/`, with an index at `https://rcfduarte.github.io/presentations/`.
+
+```bash
+cd <deck-dir>
+pnpm exec slidev build --base /presentations/<slug>/ --out dist
+~/repos/presentations/scripts/publish-pages.sh <slug> <deck-dir>/dist
+```
+
+`scripts/publish-pages.sh --remove <slug>` takes a deck off the site; `--index-only` regenerates the index page. The script merges the build into the current site tree, re-encodes any video over 50 MB, refuses files over 95 MB or a site over 900 MB, regenerates `index.html` and force-pushes. Pages serves from `gh-pages` at `/`. The old Actions build-and-deploy workflow was removed on 2026-11-30.
 
 ## New deck
 
